@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slab-defect-calib"
+version = "1.0.0"
+description = "Continuous casting steel slab surface defect confidence calibration and order-invariant scarfing arbitration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+slab-defect-calib = "slab_defect_calib.cli:main"

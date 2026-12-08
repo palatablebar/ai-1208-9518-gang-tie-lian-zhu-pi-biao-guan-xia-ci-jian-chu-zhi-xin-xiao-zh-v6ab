@@ -1,0 +1,97 @@
+{
+  "service": {
+    "default_host": "0.0.0.0",
+    "default_port": 8000,
+    "wal_busy_timeout_ms": 5000
+  },
+  "ingest": {
+    "sentinel_values": [-999.0, -9999.0, 99999.0, -1.0],
+    "temperature_kelvin_threshold": 450.0,
+    "max_late_arrival_seconds": 3600.0
+  },
+  "debiaser": {
+    "min_propensity": 0.08,
+    "max_propensity": 1.0,
+    "max_weight_cap": 10.0,
+    "prior_strength": 18.0,
+    "camera_propensities": {
+      "TOP_WIDE": 0.92,
+      "BOTTOM_WIDE": 0.64,
+      "NARROW_LEFT": 0.35,
+      "NARROW_RIGHT": 0.38,
+      "CORNER_OBLIQUE": 0.22
+    }
+  },
+  "calibrator": {
+    "default_temperature": 1.25,
+    "default_slope": 1.08,
+    "default_intercept": -0.35,
+    "ood_z_threshold": 5.5,
+    "ood_stuck_ratio_threshold": 0.4,
+    "ood_logit_support_gap": 18.0
+  },
+  "drift": {
+    "window_seconds": 7200.0,
+    "warning_psi": 0.12,
+    "critical_psi": 0.25,
+    "warning_rate_delta": 0.06,
+    "critical_rate_delta": 0.14,
+    "min_effective_samples": 6
+  },
+  "arbiter": {
+    "missed_crack_cost": 9500.0,
+    "spot_scarf_cost": 420.0,
+    "full_scarf_cost": 1450.0,
+    "scrap_downgrade_cost": 6200.0,
+    "review_hold_cost": 780.0,
+    "drift_margin_tighten_warn": 0.04,
+    "drift_margin_tighten_crit": 0.10
+  },
+  "default_grades": {
+    "Q355B": {
+      "temperature": 1.20,
+      "slope": 1.05,
+      "intercept": -0.30,
+      "spot_threshold": 0.28,
+      "full_threshold": 0.62,
+      "scrap_threshold": 0.88,
+      "feature_scales": {
+        "crack_depth_mm": 1.0,
+        "crack_length_mm": 1.0,
+        "slab_temp_c": 1.0,
+        "scale_thickness_um": 1.0,
+        "illumination_lux": 1.0
+      }
+    },
+    "IF_AUTO": {
+      "temperature": 1.15,
+      "slope": 1.12,
+      "intercept": -0.15,
+      "spot_threshold": 0.20,
+      "full_threshold": 0.50,
+      "scrap_threshold": 0.82,
+      "feature_scales": {
+        "crack_depth_mm": 1.0,
+        "crack_length_mm": 1.0,
+        "slab_temp_c": 1.0,
+        "scale_thickness_um": 1.0,
+        "illumination_lux": 1.0
+      }
+    },
+    "SILICON_30W": {
+      "temperature": 1.30,
+      "slope": 1.18,
+      "intercept": -0.10,
+      "spot_threshold": 0.18,
+      "full_threshold": 0.46,
+      "scrap_threshold": 0.78,
+      "feature_scales": {
+        "crack_depth_mm": 1.0,
+        "crack_length_mm": 1.0,
+        "slab_temp_c": 1.0,
+        "scale_thickness_um": 1.0,
+        "illumination_lux": 1.0
+      }
+    }
+  }
+}
